@@ -10,7 +10,11 @@ import { visibleTurbines } from './watch.js';
 const REACH = { mouse: 22, touch: 34 }; // a cuántos píxeles de una máquina cuenta como tocarla
 const DRAG_START = 5;
 const MARGIN = { top: 58, right: 30, bottom: 34, left: 30 };
+/** Lo que tapan los controles del mapa cuando va encima de lo demás: abajo a la derecha, o arriba si es bajo. */
+const STACKED_MARGIN = { top: 74, right: 10, bottom: 70, left: 10 };
+const LOW_MARGIN = { ...STACKED_MARGIN, top: 84, bottom: 16 };
 const stacked = matchMedia('(max-width: 1079px), (max-height: 599px)');
+const low = matchMedia('(max-width: 700px), (max-height: 599px)'); // el mismo corte que .views en sea.css
 
 /** Une el mar con la pantalla: le pasa el instante y recoge lo que se señala, se arrastra y se elige en él. */
 export function mountSea(store) {
@@ -25,7 +29,11 @@ export function mountSea(store) {
     let drag = null;
     let mode = 'sea';
 
-    const insets = () => ({ ...MARGIN, right: store.state.selected && !stacked.matches ? detail.offsetWidth + 12 : MARGIN.right, ...(stacked.matches ? { top: 74, left: 10, right: 10, bottom: 44 } : {}) });
+    const insets = () => {
+        if (low.matches) return LOW_MARGIN;
+        if (stacked.matches) return STACKED_MARGIN;
+        return { ...MARGIN, right: store.state.selected ? detail.offsetWidth + 12 : MARGIN.right };
+    };
 
     function moment({ step, park, selected, trips, filter, query }) {
         const { wind, turbines } = park.steps[step];
@@ -140,7 +148,8 @@ export function mountSea(store) {
         const { step, park, selected } = state;
         const { wind } = park.steps[step];
         const away = step - NOW;
-        setText(find('[data-place="moment"]', root), away === 0 ? 'Ahora' : isForecast(step) ? `Previsión, dentro de ${span(away)}` : `Medido, hace ${span(-away)}`);
+        setText(find('[data-place="moment"]', root), away === 0 ? 'Ahora' : isForecast(step) ? 'Previsión' : 'Medido');
+        setText(find('[data-place="moment-far"]', root), away === 0 ? '' : isForecast(step) ? `, dentro de ${span(away)}` : `, hace ${span(-away)}`);
         setText(find('[data-place="moment-time"]', root), clock(step));
         root.dataset.forecast = isForecast(step);
         back.hidden = away === 0;
@@ -169,7 +178,7 @@ export function mountSea(store) {
             scene.setInsets(insets());
             if (store.state.selected) scene.focus(TURBINE_BY_ID.get(store.state.selected).index);
             placeLabels();
-            stacked.addEventListener('change', () => scene.setInsets(insets()));
+            for (const query of [stacked, low]) query.addEventListener('change', () => scene.setInsets(insets()));
         },
     };
 }

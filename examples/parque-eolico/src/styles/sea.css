@@ -97,8 +97,14 @@
     .blow__back { min-height: 44px; }
     .views__mode button { height: 44px; padding: 0 14px; }
 }
+/* Mapa bajo: los controles suben a la esquina libre, frente al viento, y el parque se queda con todo el alto */
+@media (max-width: 700px), (max-height: 599px) {
+    .views { top: 8px; bottom: auto; }
+    .label span { display: none; }
+}
 @media (max-width: 700px) {
-    .views .tool, .label span, .blow__back { display: none; }
+    .views .tool, .blow__back, .blow__angle, .blow__far { display: none; }
+    .views__mode button { padding: 0 11px; }
     .views__mode { margin: 0; padding: 0; border: 0; }
     .rose { width: 42px; height: 42px; }
     .blow { grid-template-columns: 42px auto; column-gap: 9px; }

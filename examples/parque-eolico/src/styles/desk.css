@@ -37,11 +37,16 @@
 /* Tableta apaisada: con el dedo todo crece, así que la columna corre entera en vez de apretar la lista */
 @media (min-width: 1080px) and (max-height: 860px) and (pointer: coarse) {
     .desk { grid-template-columns: 356px minmax(0, 1fr); }
-    .side { overflow-y: auto; overscroll-behavior: contain; }
+    .side { overflow-y: auto; overscroll-behavior: contain; scroll-padding-bottom: 116px; }
     .side .watch { flex: none; }
-    .side .search { display: none; } /* aquí se busca tocando el mapa o en Todas */
-    .side .watch__unit { grid-column: 1 / -1; }
-    .side .exit { flex: none; position: sticky; bottom: 0; background: var(--surface); }
+    /* De la salida quedan siempre a mano la hora y el botón; el reparto se lee al final de la columna */
+    .side .exit { display: contents; }
+    .side .exit > * { margin-inline: var(--gutter); }
+    .side .exit h2, .side .exit .button { position: sticky; z-index: 1; flex: none; }
+    .side .exit h2 { bottom: 56px; margin: 0; padding: 12px var(--gutter) 2px; border-top: 1px solid var(--line); background: var(--surface); }
+    .side .exit:not(:has(.button--main)) h2 { bottom: 0; padding-bottom: 12px; }
+    .side .exit .trips { margin-inline: calc(var(--gutter) - 8px); }
+    .side .exit .button { bottom: 12px; width: auto; margin-block: 22px 12px; box-shadow: 0 0 0 12px var(--surface); }
     .side .rows { overflow: visible; }
 }
 
@@ -71,4 +76,9 @@
     .bar__shift { display: none; }
     .bar__sample { flex-shrink: 0; }
     :root { --gutter: 14px; }
+}
+@media (max-width: 340px) {
+    .bar { gap: 7px; }
+    .bar__fresh { padding-left: 7px; font-size: var(--size-note); }
+    .bar__sample { font-size: var(--size-note); }
 }

@@ -1,0 +1,107 @@
+.move {
+    margin-top: 14px;
+}
+
+.move-count {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 12px;
+}
+
+/* Lo primero que se necesita: adónde llevar la grúa. */
+.move-count b {
+    font-size: var(--text-xl);
+    line-height: 1.25;
+}
+
+.move-count span {
+    color: var(--muted-foreground);
+}
+
+.move-code {
+    margin-top: 4px;
+    font-size: var(--text-xl);
+    line-height: 1.25;
+}
+
+.move-code .code {
+    font-weight: 700;
+}
+
+.move-route {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 14px;
+}
+
+.move-cell,
+.move-truck {
+    display: grid;
+    align-content: center;
+    min-height: 84px;
+    padding: 8px 12px 4px;
+    border: 1.5px solid var(--foreground);
+    border-radius: var(--radius-mark);
+}
+
+.move-cell {
+    grid-template-columns: 1fr 1fr;
+}
+
+.move-cell > span,
+.move-truck > span {
+    grid-column: 1 / -1;
+    color: var(--muted-foreground);
+    font-size: var(--text-s);
+    line-height: 1.1;
+}
+
+.move-cell b {
+    font-size: 2.5rem;
+    line-height: 1.05;
+}
+
+.move-cell small {
+    margin-left: 4px;
+    color: var(--muted-foreground);
+    font-size: var(--text-s);
+    font-weight: 500;
+}
+
+@media (max-width: 380px) {
+    .move-cell small {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+.move-truck b {
+    font-size: var(--text-xl);
+    white-space: nowrap;
+}
+
+.move .button-primary {
+    flex: 1 1 60%;
+}
+
+.move-rest {
+    margin-top: 12px;
+    color: var(--muted-foreground);
+}
+
+.move ~ h2 {
+    margin-top: 22px;
+}
+
+.next li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 11px 0 9px;
+    border-bottom: 1px solid var(--border);
+}

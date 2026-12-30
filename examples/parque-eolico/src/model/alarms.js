@@ -1,0 +1,72 @@
+import { stepAt } from './time.js';
+
+/** Qué le pasa a cada máquina. `share` es la parte de su potencia que puede dar mientras dura. */
+export const KIND = {
+    stopped: { label: 'Parada', rank: 0 },
+    silent: { label: 'Sin datos', rank: 1 },
+    limited: { label: 'Limitada', rank: 2 },
+    drift: { label: 'Desviada', rank: 3 },
+};
+
+export const ALARMS = [
+    {
+        id: '4471',
+        turbine: 'C05',
+        kind: 'stopped',
+        title: 'Convertidor sin refrigeración',
+        cause: 'La bomba de refrigerante perdió caudal y la máquina se paró sola para proteger los módulos.',
+        job: 'Cambiar la bomba y purgar el circuito',
+        since: stepAt('23:50'),
+        share: 0,
+        repairHours: 4.5,
+        crew: 3,
+    },
+    {
+        id: '4478',
+        turbine: 'E02',
+        kind: 'stopped',
+        title: 'La pala 2 no llega a bandera',
+        cause: 'El motor de paso se queda en 71° de 89°. Freno de rotor puesto.',
+        job: 'Cambiar el motor de paso de la pala 2',
+        since: stepAt('01:20'),
+        share: 0,
+        repairHours: 5.5,
+        crew: 4,
+    },
+    {
+        id: '4480',
+        turbine: 'F06',
+        kind: 'silent',
+        title: 'No responde por la fibra',
+        cause: 'Gira y entrega según el contador de la subestación, pero no llega ninguna señal suya.',
+        job: 'Revisar el conmutador de la base',
+        since: stepAt('02:10'),
+        share: 1,
+        repairHours: 1.5,
+        crew: 2,
+    },
+    {
+        id: '4474',
+        turbine: 'B07',
+        kind: 'limited',
+        title: 'Aceite de la multiplicadora a 78 °C',
+        cause: 'Bajada al 60 % para que no pase de 80 °C, que es donde se para sola.',
+        job: 'Cambiar el filtro y el termostato',
+        since: stepAt('00:30'),
+        share: 0.6,
+        repairHours: 2,
+        crew: 2,
+        acknowledged: true,
+    },
+    {
+        id: '4466',
+        turbine: 'A03',
+        kind: 'drift',
+        title: 'La veleta marca 9° de más',
+        cause: 'Mira mal al viento y pierde un 4 %. Se recalibra a distancia, con menos de 8 m/s.',
+        since: stepAt('22:10'),
+        share: 0.96,
+        calmBelow: 8,
+        acknowledged: true,
+    },
+];

@@ -1,0 +1,46 @@
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    z-index: 8;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 6px 6px 6px 16px;
+    border-radius: var(--radius-float);
+    background: var(--bone);
+    box-shadow: var(--lift);
+    color: var(--on-bone);
+    font-weight: 540;
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity 160ms, transform 160ms var(--ease-out), visibility 0s 160ms;
+}
+.notice[data-open='true'] { visibility: visible; opacity: 1; transform: translate(-50%, 0); transition-duration: 240ms, 240ms, 0s; transition-delay: 0s; }
+.notice button { min-height: 30px; padding: 0 10px; border: 0; border-radius: var(--radius-control); background: oklch(0.21 0.012 215 / 0.1); font-weight: 640; cursor: pointer; }
+.notice button:active { background: oklch(0.21 0.012 215 / 0.25); }
+.notice button:focus-visible { outline-color: var(--on-bone); }
+.notice kbd { margin-left: 6px; background: oklch(0.21 0.012 215 / 0.14); box-shadow: none; color: inherit; }
+
+.help { width: min(400px, calc(100vw - 28px)); padding: 0; border: 0; border-radius: var(--radius-float); background: var(--surface); box-shadow: var(--edge-light), var(--lift); color: var(--text); }
+.help::backdrop { background: oklch(0.14 0.01 215 / 0.6); }
+.help form { display: flex; justify-content: space-between; align-items: center; padding: 10px 8px 10px var(--gutter); border-bottom: 1px solid var(--line); }
+.help h2 { font-size: var(--size-lead); font-weight: 600; }
+.help dl { padding: 8px var(--gutter) 16px; }
+.help dl div { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.help dd { display: flex; gap: 4px; }
+.help dl kbd { display: inline-block; }
+
+@media (min-width: 1080px) and (min-height: 600px) {
+    .notice { bottom: 278px; left: calc(50% + 178px); }
+    .desk:has(.detail[data-open='true']) + .notice { left: calc(50% + 0px); }
+}
+@media (hover: hover) and (pointer: fine) {
+    .notice button:hover { background: oklch(0.21 0.012 215 / 0.18); }
+}
+@media (pointer: coarse) {
+    .notice button { min-height: 44px; }
+    .notice { bottom: calc(14px + env(safe-area-inset-bottom)); }
+}

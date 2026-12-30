@@ -1,0 +1,67 @@
+.detail {
+    z-index: 3;
+    grid-area: sea;
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    width: 344px;
+    min-height: 0;
+    margin: 12px 12px 12px 0;
+    border-radius: var(--radius-float);
+    background: var(--surface);
+    box-shadow: var(--edge-light), var(--lift);
+    overflow: hidden;
+    visibility: hidden;
+    transform: translateX(calc(100% + 14px));
+    transition: transform 220ms var(--ease-drawer), visibility 0s 220ms;
+}
+.desk { overflow: clip; }
+.detail[data-open='true'] { visibility: visible; transform: none; transition: transform var(--panel) var(--ease-drawer), visibility 0s; }
+.detail__head { display: flex; gap: 8px; align-items: center; padding: 10px 8px 10px var(--gutter); border-bottom: 1px solid var(--line); }
+.detail__title { display: flex; flex: 1; gap: 10px; align-items: baseline; }
+.detail__title h2 { font-size: var(--size-title); font-weight: 640; letter-spacing: -0.015em; }
+.detail__title [data-kind='stopped'] { color: var(--alert); }
+.detail__title [data-kind='silent'], .detail__title [data-kind='limited'], .detail__title [data-kind='drift'] { color: var(--warn); }
+.detail__power { margin-left: auto; font-size: var(--size-lead); font-weight: 560; }
+.detail__power span { color: var(--text-soft); font-weight: 400; }
+.detail__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+.block { display: grid; gap: 7px; padding: 13px var(--gutter) 15px; }
+.block + .block { border-top: 1px solid var(--line); }
+.block h3 { font-size: var(--size-lead); font-weight: 600; line-height: 1.3; }
+.block p { color: var(--text-soft); text-wrap: pretty; }
+.block p.warning { color: var(--warn); }
+.block .button { justify-self: start; margin-top: 3px; }
+.block .button--main { justify-self: stretch; min-height: 34px; }
+.facts { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.block .facts { color: var(--text); }
+.block .known { display: flex; gap: 6px; align-items: center; color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--text-soft); }
+
+/* La ventana entera de lado a lado, y dentro la salida: ida, trabajo y vuelta */
+.strip { position: relative; height: 32px; margin-top: 2px; font-size: var(--size-note); color: var(--text-soft); }
+.strip::before, .strip__trip, .strip__work { position: absolute; top: 0; height: 12px; content: ''; }
+.strip::before { inset-inline: 0; border-radius: 2px; background: var(--go-ground); }
+.strip__trip { left: var(--start); right: calc(100% - var(--end)); border-radius: 2px; background: oklch(0.79 0.065 170 / 0.45); }
+.strip__work { left: var(--arrive); right: calc(100% - var(--done)); background: var(--go); }
+.strip__from, .strip__to { position: absolute; bottom: 0; }
+.strip__to { right: 0; }
+
+.curve { display: block; width: 100%; height: auto; }
+.curve text { fill: var(--text-soft); font-size: 11.5px; }
+.curve__axis { text-anchor: middle; }
+.curve .curve__axis--unit { text-anchor: start; }
+.curve__base { stroke: var(--line-strong); }
+.curve__line { fill: none; stroke: var(--text-soft); stroke-width: 1.2; opacity: 0.7; }
+.curve__lost { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; }
+.curve__free { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
+.curve__now { fill: var(--bone); }
+.curve__drop { stroke: var(--alert); stroke-width: 2; stroke-dasharray: 2 3; }
+
+/* En teléfono y tablet, hoja que ocupa todo menos el mar */
+@media (max-width: 1079px), (max-height: 599px) {
+    .desk { overflow: visible; }
+    .detail { position: fixed; top: calc(48px + var(--sea-height) - 8px); right: 0; bottom: 0; left: 0; z-index: 5; width: auto; margin: 0; border-radius: var(--radius-float) var(--radius-float) 0 0; transform: translateY(102%); }
+    .detail__body { padding-bottom: env(safe-area-inset-bottom); }
+    .block { max-width: 560px; }
+}

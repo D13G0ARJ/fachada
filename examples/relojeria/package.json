@@ -1,0 +1,8 @@
+{
+  "name": "calibre-nieva",
+  "private": true,
+  "type": "module",
+  "description": "Ejemplo de Fachada: landing de un taller de relojería inventado, con su movimiento en 3D",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "^0.28.2", "three": "0.188.0" }
+}

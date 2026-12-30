@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opciones</title>
+<style>
+  :root { color-scheme: light dark; --bg: light-dark(#e9eaec, #17181a); --bar: light-dark(#fff, #212326); --ink: light-dark(#17181a, #eceef0); --soft: light-dark(#5a5f66, #a3a9b1); --line: light-dark(#d3d6da, #34373c); }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 8px 14px; background: var(--bar); border-bottom: 1px solid var(--line); }
+  h1 { font-size: 15px; margin: 0; font-weight: 600; }
+  nav, .sizes { display: flex; gap: 4px; }
+  .sizes { margin-left: auto; }
+  button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; min-height: 40px; padding: 0 12px; cursor: pointer; }
+  button:hover { background: var(--bg); }
+  button[aria-pressed="true"] { border-color: var(--ink); font-weight: 600; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  main { min-height: 0; overflow: auto; display: grid; place-items: center; }
+  iframe { border: 0; background: #fff; width: 100%; height: 100%; }
+  iframe.tablet { width: 820px; height: 1100px; margin: 16px; }
+  iframe.phone { width: 390px; height: min(844px, 100% - 24px); }
+  footer { background: var(--bar); border-top: 1px solid var(--line); padding: 12px 16px; display: grid; gap: 4px 28px; grid-template-columns: 1.4fr 1fr 1fr; max-height: 34dvh; overflow: auto; }
+  footer p { margin: 0; text-wrap: pretty; }
+  footer strong { display: block; }
+  footer span { color: var(--soft); }
+  body.bare footer { display: none; }
+  @media (max-width: 760px) { footer { grid-template-columns: 1fr; } .sizes { margin-left: 0; } #sizes-group { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <nav id="tabs" aria-label="Opciones"></nav>
+  <div class="sizes">
+    <span id="sizes-group" class="sizes" role="group" aria-label="Tamaño">
+      <button data-size="" aria-pressed="true">PC</button><button data-size="tablet" aria-pressed="false">Tablet</button><button data-size="phone" aria-pressed="false">Teléfono</button>
+    </span>
+    <button id="replay">Repetir entrada</button>
+    <button id="notes" aria-pressed="true">Notas</button>
+  </div>
+</header>
+<main><iframe id="frame" title="Propuesta"></iframe></main>
+<footer id="info"></footer>
+<script>
+  const data = /*DATOS*/null;
+  const $ = (id) => document.getElementById(id);
+  const press = (buttons, active) => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === active)));
+  let index = Math.max(0, Math.min(data.opciones.length - 1, (Number(location.hash.slice(1)) || data.recomendada || 1) - 1));
+  document.title = data.titulo;
+  $('title').textContent = data.titulo;
+
+  data.opciones.forEach((item, i) => {
+    const tab = document.createElement('button');
+    tab.textContent = `${i + 1}. ${item.nombre}${i + 1 === data.recomendada ? ' (recomendada)' : ''}`;
+    tab.onclick = () => show(i);
+    $('tabs').append(tab);
+  });
+
+  function cell(title, text, extra) {
+    const p = document.createElement('p');
+    const strong = document.createElement('strong');
+    strong.textContent = title;
+    p.append(strong, text ?? '');
+    if (extra) { const span = document.createElement('span'); span.textContent = ' ' + extra; p.append(span); }
+    return p;
+  }
+  function load() {
+    // Las entradas que se ven una sola vez se guardan en localStorage: aquí siempre se quieren ver
+    try { localStorage.clear(); sessionStorage.clear(); } catch {}
+    $('frame').src = data.opciones[index].archivo + '?t=' + Date.now();
+  }
+  function show(i) {
+    index = i;
+    const item = data.opciones[i];
+    history.replaceState(null, '', '#' + (i + 1));
+    press([...$('tabs').children], $('tabs').children[i]);
+    $('info').replaceChildren(cell(item.nombre, item.idea, item.porque), cell('Lo que gana', item.gana), cell('Lo que cede', item.cede, item.riesgo ? `Apuesta ${item.riesgo}.` : ''));
+    load();
+  }
+  document.querySelectorAll('[data-size]').forEach((button, _, all) => {
+    button.onclick = () => { press([...all], button); $('frame').className = button.dataset.size; };
+  });
+  $('replay').onclick = load;
+  $('notes').onclick = () => $('notes').setAttribute('aria-pressed', String(!document.body.classList.toggle('bare')));
+  addEventListener('keydown', (event) => { const n = Number(event.key); if (n >= 1 && n <= data.opciones.length) show(n - 1); });
+  show(index);
+</script>
+</body>
+</html>

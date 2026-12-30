@@ -1,0 +1,6 @@
+node_modules/
+.letras/
+revision/
+.env
+.DS_Store
+docs/capturas/

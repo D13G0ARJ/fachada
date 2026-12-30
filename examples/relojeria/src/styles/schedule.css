@@ -1,0 +1,71 @@
+.schedule { position: relative; z-index: 3; padding: clamp(88px, 12vw, 160px) var(--gutter) clamp(72px, 9vw, 120px); background: var(--background); }
+.schedule > * { max-width: 1440px; margin-inline: auto; }
+.schedule .intro p { max-width: 34rem; margin-top: 16px; color: var(--muted-foreground); }
+.schedule strong { color: var(--foreground); font-weight: 500; }
+
+/* Regla de alpaca grabada: 14 divisiones y cuatro semanas por mes. */
+.rule { --end: 26px; position: relative; margin-top: 52px; padding: 14px 0; }
+.plate {
+    position: relative; height: 104px; border-radius: 3px; color: var(--ink);
+    background:
+        repeating-linear-gradient(90deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3px, rgb(40 30 10 / 0.04) 3px 4px, transparent 4px 7px),
+        linear-gradient(100deg, transparent 8%, rgb(255 255 255 / 0.34) 24%, transparent 42%, rgb(60 44 14 / 0.22) 66%, rgb(255 255 255 / 0.2) 84%, transparent),
+        linear-gradient(var(--alpaca-light), var(--alpaca) 12%, #bba77e 88%, var(--alpaca-dark));
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.7), inset 0 -1px rgb(50 38 14 / 0.6), 0 2px 3px rgb(0 0 0 / 0.5), 0 24px 40px -14px rgb(0 0 0 / 0.75);
+}
+.plate::after {
+    --month: calc((100% - 1px) / 14);
+    position: absolute; inset: auto var(--end) 0; height: 34px; content: "";
+    background:
+        repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px var(--month)) 0 100% / 100% 30px no-repeat,
+        repeating-linear-gradient(90deg, rgb(26 33 64 / 0.75) 0 1px, transparent 1px calc(var(--month) / 4)) 0 100% / 100% 14px no-repeat;
+}
+.stages, .months { position: absolute; inset: 0 var(--end) auto; }
+.stages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2fr); top: 14px; font: 600 1rem/1.2 var(--font-display); }
+.stages li { padding-left: 7px; border-left: 1px solid rgb(26 33 64 / 0.55); white-space: nowrap; }
+.months { display: flex; justify-content: space-between; top: 46px; font: 600 0.875rem/1 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.months li { display: flex; justify-content: center; width: 0; }
+.window { position: absolute; inset: 0; margin: 0 var(--end); }
+.window::before { position: absolute; top: 5px; bottom: 5px; left: calc(var(--from) * 100%); width: calc((var(--to) - var(--from)) * 100%); background: rgb(255 250 235 / 0.42); box-shadow: 0 0 0 1px rgb(26 33 64 / 0.2); content: ""; }
+
+.rule input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+/* Cursor de acero, como el de un pie de rey */
+.jaw {
+    position: absolute; top: 0; bottom: 0; left: calc(var(--end) + (100% - 2 * var(--end)) * var(--at)); width: 38px; margin-left: -19px; pointer-events: none; border-radius: 3px;
+    background:
+        linear-gradient(var(--ink), var(--ink)) 50% 100% / 1px 44px no-repeat,
+        linear-gradient(90deg, rgb(255 255 255 / 0.5) 0 1px, transparent 1px calc(100% - 1px), rgb(0 0 0 / 0.35) calc(100% - 1px)),
+        linear-gradient(90deg, var(--steel), var(--steel-light) 32%, var(--steel) 58%, #c5cad4 78%, var(--steel-dark));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 10px 18px -4px rgb(0 0 0 / 0.65);
+}
+.jaw::before { position: absolute; top: 12px; left: 50%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: linear-gradient(35deg, transparent 44%, #0b1230 44% 56%, transparent 56%), radial-gradient(circle at 34% 28%, #6d8cf0, #24429a 46%, #101f55); box-shadow: 0 0 0 2px #6a7080, 0 0 0 3px rgb(255 255 255 / 0.5); content: ""; }
+.rule input:focus-visible ~ .jaw { outline: 2px solid var(--ring); outline-offset: 3px; }
+
+.reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 32px 48px; margin-top: 44px; min-height: 150px; }
+.now h3 { font-size: 2rem; line-height: 1.15; letter-spacing: -0.01em; }
+.now p { margin-top: 4px; color: var(--muted-foreground); }
+.reading dl { display: grid; grid-template-columns: 1.5fr 1.2fr 0.5fr; gap: 24px 36px; }
+.reading dt { margin-bottom: 6px; color: var(--muted-foreground); font-size: 0.875rem; }
+.reading dd { text-wrap: pretty; }
+.price { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border); font: 400 1.375rem/1.4 var(--font-display); font-variant-numeric: lining-nums; }
+.price span { color: var(--muted-foreground); font: 400 0.9375rem/1.4 var(--font-sans); }
+
+/* En pantallas estrechas las etapas no caben grabadas y pasan a botones */
+.jumps { display: none; }
+
+@media (max-width: 820px) {
+    .jumps { display: flex; justify-content: space-between; margin-top: 6px; }
+    .jumps button { min-height: 44px; padding: 0 2px; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted-foreground); font: 500 0.9375rem/1 var(--font-sans); cursor: pointer; }
+    .jumps button[aria-pressed="true"] { border-color: var(--primary); color: var(--foreground); }
+    .jaw { width: 26px; margin-left: -13px; }
+    .jaw::before { width: 14px; height: 14px; margin-left: -7px; }
+    .rule { --end: 18px; }
+    /* Aquí los nombres no caben: el de la etapa elegida se lee debajo */
+    .stages li { overflow: hidden; border-left-color: rgb(26 33 64 / 0.4); color: transparent; }
+    .months { top: 40px; font-size: 1rem; }
+    .months li:nth-child(even) { visibility: hidden; }
+    .plate { height: 92px; }
+    .reading { grid-template-columns: 1fr; min-height: 330px; margin-top: 24px; align-content: start; }
+    .reading dl { grid-template-columns: 1fr; gap: 16px; }
+    .reading dt { margin-bottom: 2px; }
+}

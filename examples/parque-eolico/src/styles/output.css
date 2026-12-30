@@ -1,0 +1,29 @@
+.output { display: grid; grid-template-columns: 1fr auto; padding: 16px var(--gutter) 14px; }
+.output__label { grid-column: 1 / -1; color: var(--text-soft); }
+.output__power { font-size: 2.625rem; font-weight: 560; line-height: 1.08; letter-spacing: -0.035em; }
+.output__power small { font-size: var(--size-title); font-weight: 460; letter-spacing: -0.01em; }
+.output__forecast { align-self: end; padding-bottom: 5px; color: var(--text-soft); }
+.output__forecast b { color: var(--text); font-weight: 560; }
+
+/* Lo que aún no ha pasado se lee más apagado que lo medido */
+[data-forecast='true'] :is(.output__power, .output__forecast b) { color: var(--text-soft); }
+[data-forecast='true'] .balance__power { background: var(--text-soft); }
+
+/* La barra entera es lo previsto (o lo real, si es más). Lo que falta va rayado; dentro, lo que ponen las averías */
+.balance { position: relative; grid-column: 1 / -1; height: 10px; margin: 10px 0 12px; border-radius: 2px; overflow: hidden; background: repeating-linear-gradient(115deg, var(--line-strong) 0 1px, transparent 1px 5px) var(--ground); }
+.balance span { position: absolute; inset: 0; transform-origin: left; transition: transform 200ms var(--ease-out); }
+.balance__power { background: linear-gradient(oklch(1 0 0 / 0.16), transparent 60%) var(--bone); transform: scaleX(var(--power)); }
+.balance__faults { background: var(--alert); transform: translateX(calc(var(--power) * 100% + 2px)) scaleX(var(--faults)); }
+
+.reasons { grid-column: 1 / -1; display: grid; gap: 3px; }
+.reasons div { display: flex; justify-content: space-between; gap: 12px; }
+.reasons dt { color: var(--text-soft); }
+.reasons dd { font-weight: 560; }
+.reasons__faults dd { color: var(--alert); }
+
+@media (max-width: 700px) {
+    .output { padding-block: 12px; }
+    .output__power { font-size: 2.125rem; }
+    .reasons { display: none; }
+    .balance { margin-bottom: 2px; }
+}

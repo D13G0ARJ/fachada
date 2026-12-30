@@ -1,0 +1,45 @@
+@font-face {
+    font-family: 'Sofia Sans Semi Condensed';
+    src: url('../fonts/sofia-sans-semi-condensed-latin-wght-normal.woff2') format('woff2');
+    font-weight: 1 1000;
+    font-display: swap;
+}
+
+/* Se lee al sol: tinta casi negra sobre papel, y un amarillo de grúa que solo significa "aquí se actúa". */
+:root {
+    color-scheme: light;
+    --background: #dcdacd;
+    --surface: #fbfaf5;
+    --surface-2: #f0eee5;
+    --border: #d5d2c5;
+    --border-strong: #8a8b81;
+    --foreground: #1a2324;
+    --muted-foreground: #3a4544;
+    --primary: #efb539;
+    --primary-press: #dfa324;
+    --primary-foreground: #1a2324;
+    --ring: #1a2324;
+    --destructive: #a12f1c;
+    --destructive-surface: #f8e3da;
+    --chart-band: #dfe7e3;
+    --chart-line: #33595f;
+
+    --font-sans: 'Sofia Sans Semi Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+    --text-s: 1rem;
+    --text-m: 1.0625rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.625rem;
+
+    --radius-control: 8px;
+    --radius-panel: 14px;
+    --radius-mark: 3px;
+    --touch: 48px;
+    --gutter: 20px;
+    --shadow-panel: 0 0 0 1px rgb(58 52 34 / 0.09), 0 2px 5px rgb(58 52 34 / 0.12), 0 18px 48px -12px rgb(58 52 34 / 0.34);
+    --shadow-mark: 0 1px 2px rgb(40 36 24 / 0.3), 0 4px 10px -2px rgb(40 36 24 / 0.3);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --dur-1: 120ms;
+    --dur-2: 200ms;
+    --dur-3: 500ms;
+}

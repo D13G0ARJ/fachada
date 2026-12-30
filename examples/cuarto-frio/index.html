@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#e2ebed">
+    <title>Entrar a Cumbre</title>
+    <link rel="icon" href="icon.svg">
+    <link rel="preload" as="image" href="corridor.jpg">
+    <link rel="preload" as="font" type="font/woff2" href="lib/saira-latin-wght-normal.woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="lib/rich.js"></script>
+    <script defer src="scene.js"></script>
+    <script defer src="login.js"></script>
+</head>
+<body>
+    <div class="doorway">
+        <canvas aria-hidden="true"></canvas>
+        <p class="sign"><b>2-4&nbsp;°C</b> Deje caer la cortina al pasar</p>
+    </div>
+
+    <main class="panel">
+        <header>
+            <h1>Cumbre</h1>
+            <p>Cámara, pedidos y reparto</p>
+        </header>
+
+        <form novalidate>
+            <div class="field">
+                <label for="person">Quién eres</label>
+                <div class="box">
+                    <select id="person" name="person" required aria-describedby="message">
+                        <option value="">Elige tu nombre</option>
+                        <optgroup label="Cámara"><option>Iván Mora</option><option>Rosa Quintana</option></optgroup>
+                        <optgroup label="Reparto"><option>Darío Peña</option><option>Lucía Ferro</option></optgroup>
+                        <optgroup label="Oficina"><option>Alma Cedeño</option></optgroup>
+                    </select>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="password">Contraseña</label>
+                <div class="box">
+                    <input id="password" name="password" type="password" required autocomplete="current-password" enterkeyhint="go" aria-describedby="message">
+                    <button type="button" class="reveal" aria-label="Mostrar contraseña" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="m4 4 16 16"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <p id="message" class="message" role="alert">Muestra: la contraseña es demo123</p>
+            <button type="submit" class="submit">Entrar</button>
+        </form>
+    </main>
+</body>
+</html>

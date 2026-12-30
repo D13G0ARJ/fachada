@@ -1,0 +1,72 @@
+.button {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--raised);
+    box-shadow: var(--edge-light), 0 1px 2px oklch(0.1 0.01 215 / 0.4);
+    font-weight: 540;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color var(--quick), opacity var(--quick);
+}
+.button:active { background: var(--pressed); }
+.button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.button--small { min-height: 26px; padding: 0 9px; font-size: var(--size-note); }
+.button--main { background: var(--bone); color: var(--on-bone); font-weight: 620; }
+.button--main:active { background: var(--text-soft); }
+
+.tool {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: background-color var(--quick), color var(--quick);
+}
+.tool:active { background: var(--pressed); color: var(--text); }
+
+.chip {
+    display: inline-flex;
+    gap: 6px;
+    align-items: baseline;
+    min-height: 24px;
+    padding: 2px 8px;
+    border: 0;
+    border-radius: var(--radius-tag);
+    background: var(--raised);
+    font-weight: 600;
+    cursor: pointer;
+}
+.chip span { color: var(--text-soft); font-weight: 400; }
+.chip:active { background: var(--pressed); }
+
+kbd {
+    display: inline-block;
+    min-width: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-tag);
+    background: var(--raised);
+    box-shadow: var(--edge-light);
+    color: var(--text-soft);
+    font: 500 0.6875rem / 18px var(--font);
+    text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .button:not(:disabled):hover { background: var(--pressed); }
+    .button--main:not(:disabled):hover { background: var(--text); }
+    .tool:hover { background: var(--raised); color: var(--text); }
+    .chip:hover { background: var(--pressed); }
+}
+
+@media (pointer: coarse) {
+    .button, .chip { min-height: 44px; align-items: center; }
+    .tool { width: 44px; height: 44px; }
+    kbd, .bar [data-action='help'] { display: none; }
+}

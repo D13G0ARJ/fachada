@@ -1,0 +1,39 @@
+/* Colores del banco: acero pavonado para el fondo, alpaca para la acción, rubí solo para el error. */
+@font-face { font-family: Ysabeau; src: url("../assets/ysabeau.woff2") format("woff2"); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("../assets/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+    color-scheme: dark;
+    --background: #0b0e16;
+    --surface: #11151f;
+    --surface-2: #181d2a;
+    --border: #2a3040;
+    --field-border: #687089;
+    --foreground: #ece8df;
+    --muted-foreground: #a4a9b8;
+    --primary: #d8c49c;
+    --primary-hover: #e6d5b3;
+    --primary-foreground: #171307;
+    --ring: #9db4ff;
+    --destructive: #ff9c9f;
+
+    --alpaca-light: #e9dbbb;
+    --alpaca: #c9b68e;
+    --alpaca-dark: #93815c;
+    --ink: #1a2140;
+    --steel-light: #eef1f6;
+    --steel: #9ea4b1;
+    --steel-dark: #4b5160;
+
+    --font-display: Ysabeau, "Gill Sans", sans-serif;
+    --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+
+    --radius-control: 4px;
+    --gutter: clamp(20px, 4vw, 64px);
+    --bar: 68px;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --dur-1: 120ms;
+    --dur-2: 220ms;
+    --dur-3: 700ms;
+}

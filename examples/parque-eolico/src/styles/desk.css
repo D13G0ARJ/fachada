@@ -1,0 +1,74 @@
+/* Escritorio: todo a la vista y sin desplazar la página. Por debajo, el mar se queda fijo arriba y lo demás corre. */
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 48px;
+    padding: 0 12px 0 var(--gutter);
+    border-bottom: 1px solid var(--line);
+    background: var(--ground);
+}
+.bar__name { display: flex; align-items: center; gap: 9px; font-size: var(--size-lead); font-weight: 640; letter-spacing: -0.01em; white-space: nowrap; }
+.bar__mark { width: 22px; height: 22px; fill: none; stroke: var(--bone); stroke-width: 1.6; stroke-linecap: round; }
+.bar__mark circle { fill: var(--ground); }
+.bar__shift, .bar__sample, .bar__fresh { min-width: 0; overflow: hidden; color: var(--text-soft); white-space: nowrap; text-overflow: ellipsis; }
+.bar__shift, .bar__sample { flex-shrink: 4; }
+.bar .tool { flex: none; }
+.bar__sample { margin-left: auto; }
+.bar__fresh { padding-left: 14px; border-left: 1px solid var(--line); }
+
+.desk {
+    display: grid;
+    grid-template: 'side sea' minmax(0, 1fr) 'side timeline' auto / 356px minmax(0, 1fr);
+    height: calc(100dvh - 48px);
+}
+.side { grid-area: side; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); }
+.sea { grid-area: sea; }
+.timeline { grid-area: timeline; }
+.timeline, .exit { border-top: 1px solid var(--line); }
+
+@media (min-width: 1680px) {
+    .desk { grid-template-columns: 400px minmax(0, 1fr); }
+}
+@media (min-width: 1080px) and (max-width: 1279px) {
+    .desk { grid-template-columns: 324px minmax(0, 1fr); }
+}
+
+/* Tableta apaisada: con el dedo todo crece, así que la columna corre entera en vez de apretar la lista */
+@media (min-width: 1080px) and (max-height: 860px) and (pointer: coarse) {
+    .desk { grid-template-columns: 356px minmax(0, 1fr); }
+    .side { overflow-y: auto; overscroll-behavior: contain; }
+    .side .watch { flex: none; }
+    .side .search { display: none; } /* aquí se busca tocando el mapa o en Todas */
+    .side .watch__unit { grid-column: 1 / -1; }
+    .side .exit { flex: none; position: sticky; bottom: 0; background: var(--surface); }
+    .side .rows { overflow: visible; }
+}
+
+@media (max-width: 1079px), (max-height: 599px) {
+    .bar { position: sticky; top: 0; z-index: 6; }
+    .bar__sample span { display: none; }
+    .desk { display: flex; flex-direction: column; height: auto; --sea-height: clamp(210px, 40svh, 520px); }
+    html { scroll-padding: calc(48px + clamp(210px, 40svh, 520px) + 12px) 0 24px; }
+    .side { display: contents; }
+    .output, .watch, .exit { border-bottom: 1px solid var(--line); background: var(--surface); }
+    .timeline { order: 4; border-top: 0; border-bottom: 1px solid var(--line); }
+    .output { order: 1; }
+    .watch { order: 2; }
+    .exit { order: 3; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+    .rows { min-height: 310px; }
+}
+@media (min-width: 701px) and (max-width: 1079px) {
+    .timeline { order: 2; }
+    .watch { order: 3; }
+    .exit { order: 4; }
+}
+@media (max-width: 700px) {
+    .desk { --sea-height: clamp(200px, 35svh, 360px); }
+    html { scroll-padding-top: calc(60px + clamp(200px, 35svh, 360px)); }
+    .rows { min-height: 0; }
+    .bar { gap: 10px; --gutter: 14px; }
+    .bar__shift { display: none; }
+    .bar__sample { flex-shrink: 0; }
+    :root { --gutter: 14px; }
+}

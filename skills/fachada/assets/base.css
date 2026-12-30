@@ -1,0 +1,112 @@
+/*
+ * Suelo común: táctil, foco, movimiento. Sin aspecto propio a propósito.
+ * Copiar al proyecto y adaptar los nombres de token a los que ya use.
+ * Espera definidos: --background, --foreground, --primary, --primary-foreground, --ring.
+ *
+ * En el <head>:
+ * <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+ * <meta name="theme-color" media="(prefers-color-scheme: light)" content="...">
+ * <meta name="theme-color" media="(prefers-color-scheme: dark)" content="...">
+ *
+ * Con Tailwind 4, meterlo en @layer base para que las utilidades ganen, y declarar --ease-* dentro de
+ * @theme en vez de :root: son nombres suyos y así ease-out y ease-in-out usan estas curvas.
+ */
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --dur-1: 120ms; /* pulsar, encima */
+    --dur-2: 200ms; /* desplegables, cambios de estado */
+    --dur-3: 320ms; /* paneles, modales */
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent; /* exige :active propio en cada control */
+}
+
+/* Un display propio (flex, grid) anula el atributo hidden: sin esto, lo oculto se ve */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 16 px evita el zoom de iOS al enfocar */
+@media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+        font-size: max(1rem, 16px);
+    }
+}
+
+button,
+a,
+label,
+summary,
+[role='button'] {
+    touch-action: manipulation;
+}
+
+button,
+summary,
+[role='button'],
+[role='tab'] {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+input,
+textarea {
+    caret-color: var(--primary);
+}
+
+/* El autorrelleno del navegador no cambia el color del campo */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--foreground);
+    box-shadow: 0 0 0 100vmax var(--field, var(--background)) inset;
+    caret-color: var(--primary);
+}
+
+h1,
+h2,
+h3 {
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Menos movimiento, no cero: se van desplazamientos y bucles, quedan color y opacidad */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-property: color, background-color, border-color, opacity, outline-color, visibility !important;
+    }
+}

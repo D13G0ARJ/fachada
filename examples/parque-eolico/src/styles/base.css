@@ -1,0 +1,53 @@
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; font: inherit; }
+ul { list-style: none; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font: 400 var(--size-body) / 1.45 var(--font);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; color: inherit; }
+button { touch-action: manipulation; user-select: none; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+::selection { background: var(--bone); color: var(--on-bone); }
+[hidden] { display: none; }
+
+/* Huecos reservados: el texto llega con el programa y nada debe saltar */
+[data-place]:is(p, dt, dd, h2):empty::before, .output__power span:empty::before { content: '\\00a0'; }
+
+.hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Menos movimiento, no cero: se van los viajes y quedan los cambios de color y opacidad */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms;
+        transition-duration: 0.01ms;
+    }
+}

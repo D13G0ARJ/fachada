@@ -1,0 +1,51 @@
+/* Gris de peltre, no negro: en una sala oscura cansa menos y deja sitio para que la alarma sea lo único con color. */
+@font-face {
+    font-family: 'Hanken Grotesk';
+    src: url('../assets/hanken-grotesk.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+
+    --ground: oklch(0.198 0.009 215);
+    --surface: oklch(0.226 0.01 215);
+    --raised: oklch(0.268 0.011 215);
+    --pressed: oklch(0.302 0.012 215);
+    --line: oklch(0.292 0.011 215);
+    --line-strong: oklch(0.38 0.012 215);
+    --text: oklch(0.932 0.008 95);
+    --text-soft: oklch(0.725 0.012 205);
+
+    /* Hueso: solo para lo elegido y la acción principal */
+    --bone: oklch(0.915 0.024 92);
+    --on-bone: oklch(0.21 0.012 215);
+    --ring: oklch(0.86 0.05 92);
+
+    /* Estados: el único color de la pantalla */
+    --alert: oklch(0.705 0.165 30);
+    --alert-ground: oklch(0.285 0.045 28);
+    --warn: oklch(0.81 0.115 78);
+    --go: oklch(0.79 0.065 170);
+    --go-ground: oklch(0.79 0.065 170 / 0.2);
+
+    --font: 'Hanken Grotesk', 'Segoe UI', system-ui, sans-serif;
+    --size-note: 0.75rem;
+    --size-body: 0.8125rem;
+    --size-lead: 0.9375rem;
+    --size-title: 1.25rem;
+
+    --radius-control: 5px;
+    --radius-tag: 3px;
+    --radius-float: 8px;
+    --edge-light: inset 0 1px oklch(1 0 0 / 0.055);
+    --lift: 0 0 0 1px oklch(0.12 0.01 215 / 0.55), 0 2px 5px oklch(0.1 0.01 215 / 0.3), 0 14px 36px -10px oklch(0.1 0.01 215 / 0.6);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --quick: 120ms;
+    --panel: 320ms;
+
+    --gutter: 18px;
+}

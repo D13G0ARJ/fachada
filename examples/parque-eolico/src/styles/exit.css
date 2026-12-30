@@ -1,0 +1,21 @@
+.exit { min-height: 217px; padding: 13px var(--gutter) 14px; }
+.side .exit { border-top: 1px solid var(--line); }
+.exit h2 { font-size: var(--size-title); font-weight: 560; letter-spacing: -0.015em; }
+.exit[data-open='true'] h2 { color: var(--go); }
+.exit__rule { color: var(--text-soft); }
+
+.trips { margin: 9px -8px 0; }
+.trips button { display: grid; grid-template-columns: 2.46em 1fr auto; gap: 10px; width: 100%; min-height: 28px; padding: 3px 8px; align-items: center; border: 0; border-radius: var(--radius-control); background: none; text-align: left; cursor: pointer; }
+.trips b { font-weight: 640; }
+.trips span:last-child { color: var(--text-soft); }
+.trips button:active { background: var(--pressed); }
+.exit__left { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.exit .button { width: 100%; margin-top: 10px; }
+
+@media (hover: hover) and (pointer: fine) {
+    .trips button:hover { background: var(--raised); }
+}
+@media (pointer: coarse) {
+    .trips button { min-height: 44px; }
+    .exit { min-height: 250px; }
+}

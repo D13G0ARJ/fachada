@@ -1,0 +1,120 @@
+.plan {
+    position: absolute;
+    inset: 0 404px 0 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 84px 20px 24px;
+    background: var(--background);
+}
+
+.plan-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    font-size: var(--text-s);
+}
+
+.plan-key span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.plan-key i {
+    width: 18px;
+    height: 18px;
+    border-radius: 2px;
+}
+
+.plan-block {
+    max-width: 980px;
+    margin-top: 18px;
+}
+
+.plan-block h2 {
+    margin-bottom: 6px;
+    font-size: var(--text-xl);
+}
+
+.plan-block small {
+    margin-left: 8px;
+    color: var(--muted-foreground);
+    font-size: var(--text-s);
+    font-weight: 500;
+}
+
+.plan-grid {
+    display: grid;
+    grid-template-columns: 20px repeat(7, minmax(94px, 1fr));
+    gap: 4px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--foreground);
+}
+
+.plan-row,
+.plan-bays span {
+    display: grid;
+    place-items: center;
+    color: var(--muted-foreground);
+    font-size: var(--text-s);
+}
+
+.plan-slot {
+    display: flex;
+    gap: 4px;
+}
+
+.plan-slot > * {
+    flex: 1;
+}
+
+.plan-cell {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-radius: 2px;
+    background:
+        repeating-linear-gradient(90deg, rgb(26 35 36 / 0.09) 0 1.5px, transparent 1.5px 6px),
+        color-mix(in srgb, var(--paint) 52%, #f4f2ea);
+    box-shadow: inset 0 0 0 1px rgb(26 35 36 / 0.14);
+    font-size: var(--text-l);
+    font-weight: 700;
+}
+
+.plan-empty {
+    background: none;
+}
+
+.plan-key [data-mark='wanted'],
+.plan-cell[data-mark='wanted'] {
+    background: var(--primary);
+}
+
+.plan-key [data-mark='alert'],
+.plan-cell[data-mark='alert'] {
+    background: var(--destructive);
+    color: #fff;
+}
+
+.plan-cell[aria-current] {
+    box-shadow: 0 0 0 3px var(--foreground);
+}
+
+@media (min-width: 1500px) {
+    .plan {
+        right: 454px;
+    }
+}
+
+@media (max-width: 899px) {
+    .plan {
+        right: 364px;
+    }
+}
+
+@media (max-width: 719px) {
+    .plan {
+        right: 0;
+        padding: 76px 12px 24px;
+    }
+}

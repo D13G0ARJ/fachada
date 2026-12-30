@@ -1,0 +1,12 @@
+{
+  "name": "fachada",
+  "owner": { "name": "D13G0ARJ" },
+  "metadata": { "description": "Interfaces con oficio, hechas con Claude Code." },
+  "plugins": [
+    {
+      "name": "fachada",
+      "source": "./",
+      "description": "Diseño y construcción de interfaces que nacen del negocio: nicho, una pieza rica, límites de velocidad y comprobación con capturas."
+    }
+  ]
+}

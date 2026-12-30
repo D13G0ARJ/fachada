@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <title>Calibre Nieva, relojería mecánica por encargo</title>
+    <meta name="description" content="Taller de relojería mecánica de autor. Unas cuarenta piezas al año, por encargo. Sitio de ejemplo.">
+    <meta name="theme-color" content="#0b0e16">
+    <link rel="icon" href="assets/icon.svg">
+    <link rel="stylesheet" href="dist/styles.css">
+    <script defer src="dist/page.js"></script>
+</head>
+<body>
+    <a class="skip" href="#commission">Saltar al encargo</a>
+    <header class="bar">
+        <a class="brand" href="#top">Calibre Nieva</a>
+        <nav aria-label="Principal">
+            <a href="#movement">Movimiento</a>
+            <a href="#commission">Encargo</a>
+            <a class="bar-action" href="#appointment">Pedir cita</a>
+        </nav>
+    </header>
+
+    <main id="top">
+        <section class="story" data-scene="dist/movement.js" aria-label="El movimiento, capa a capa">
+            <div class="stage">
+                <picture>
+                    <source media="(max-aspect-ratio: 1/1)" srcset="assets/movement-tall.webp" width="1100" height="1100">
+                    <img class="still" src="assets/movement-wide.webp" width="1980" height="900" fetchpriority="high" alt="Movimiento mecánico visto por el lado de los puentes: rochete de acero, tornillos azules, rubíes y volante de oro.">
+                </picture>
+                <canvas aria-hidden="true"></canvas>
+                <ul class="callouts" aria-hidden="true"></ul>
+            </div>
+
+            <div class="step hero">
+                <div class="copy">
+                    <h1>Relojes que se empiezan por dentro</h1>
+                    <p>Somos un taller de relojería mecánica. Hacemos unas cuarenta piezas al año, por encargo, y todas parten de este movimiento.</p>
+                    <div class="actions">
+                        <a class="button" href="#appointment">Pedir cita</a>
+                        <a class="link" href="#movement">Desmontarlo</a>
+                    </div>
+                    <fieldset class="speed" hidden>
+                        <legend class="visually-hidden">Velocidad del movimiento</legend>
+                        <label><input type="radio" name="speed" value="slow" checked><span>Cámara lenta</span></label>
+                        <label><input type="radio" name="speed" value="real"><span>Tiempo real</span></label>
+                    </fieldset>
+                </div>
+            </div>
+
+            <article class="step" id="movement">
+                <div class="copy">
+                    <h2>Volante y espiral</h2>
+                    <p>El volante cambia de sentido cinco veces por segundo y la espiral lo trae siempre de vuelta. Para reglarlo giramos las cuatro masas de oro de los brazos; la espiral no se toca, y así un golpe no lo descuadra.</p>
+                    <dl><div><dt>Frecuencia</dt><dd>2,5&nbsp;Hz</dd></div><div><dt>Amplitud</dt><dd>270°</dd></div></dl>
+                </div>
+            </article>
+            <article class="step">
+                <div class="copy">
+                    <h2>Puentes</h2>
+                    <p>Alpaca sin baño, que con los años se dora sola. Las côtes giran alrededor del volante. El bisel se lima a mano y se pule con madera de genciana hasta que refleja como un hilo.</p>
+                    <dl><div><dt>Material</dt><dd>Alpaca</dd></div><div><dt>Rubíes a la vista</dt><dd>Cuatro</dd></div></dl>
+                </div>
+            </article>
+            <article class="step">
+                <div class="copy">
+                    <h2>Rodaje</h2>
+                    <p>El muelle empuja despacio y cada rueda acelera a la siguiente. Entre la de centro, que da una vuelta por hora, y la segundera, que da una por minuto, hay solo dos engranes.</p>
+                    <table>
+                        <thead><tr><th scope="col">Rueda y piñón</th><th scope="col">Dientes</th><th scope="col">Multiplica</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Centro a tercera</th><td>80 / 10</td><td>× 8</td></tr>
+                            <tr><th scope="row">Tercera a segundera</th><td>75 / 10</td><td>× 7,5</td></tr>
+                            <tr><th scope="row">Segundera a escape</th><td>80 / 8</td><td>× 10</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+            <article class="step">
+                <div class="copy">
+                    <h2>Escape</h2>
+                    <p>Aquí nace el tictac. La rueda tiene quince dientes y el áncora la suelta de medio en medio: un golpe, medio diente. Cada golpe devuelve al volante la fuerza que perdió.</p>
+                    <dl><div><dt>Golpes por hora</dt><dd>18&nbsp;000</dd></div><div><dt>Paletas</dt><dd>Rubí</dd></div></dl>
+                </div>
+            </article>
+            <article class="step">
+                <div class="copy">
+                    <h2>Platina</h2>
+                    <p>Todo se apoya en ella y casi todo queda tapado. Aun así va perlada entera: círculos puestos de uno en uno, cada fila pisando a la anterior.</p>
+                    <dl><div><dt>Diámetro</dt><dd>33&nbsp;mm</dd></div><div><dt>Rubíes en total</dt><dd>Quince</dd></div></dl>
+                </div>
+            </article>
+            <article class="step">
+                <div class="copy">
+                    <h2>Cinco capas, un año largo</h2>
+                    <p>Este es el orden en que se desmonta. Montarlo es lo mismo al revés, y lo hacemos dos veces: una para reglarlo y otra después de limpiarlo.</p>
+                    <div class="actions"><a class="link" href="#commission">Ver cómo es un encargo</a></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="schedule" id="commission">
+            <div class="intro">
+                <h2>Catorce meses, del primer día a tu muñeca</h2>
+                <p>Mueve el cursor por la regla. Si empezáramos este mes, lo recogerías en <strong data-delivery>catorce meses</strong>.</p>
+            </div>
+            <div class="rule">
+                <div class="plate">
+                    <span class="window" aria-hidden="true"></span>
+                    <ol class="stages" aria-hidden="true">
+                        <li>Charla</li><li>Dibujo</li><li>Piezas</li><li>Acabado</li><li>Montaje</li>
+                    </ol>
+                    <ol class="months" aria-hidden="true">
+                        <li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li>
+                    </ol>
+                </div>
+                <input type="range" min="0" max="14" step="0.25" value="5" aria-label="Mes del encargo">
+                <span class="jaw" aria-hidden="true"></span>
+            </div>
+            <div class="jumps" role="group" aria-label="Ir a una etapa">
+                <button type="button" data-month="0.5">Charla</button><button type="button" data-month="2">Dibujo</button><button type="button" data-month="5">Piezas</button><button type="button" data-month="10">Acabado</button><button type="button" data-month="13">Montaje</button>
+            </div>
+            <div class="reading">
+                <div class="now"><h3 data-out="name">Piezas</h3><p data-out="date"></p></div>
+                <dl>
+                    <div><dt>En el taller</dt><dd data-out="ours"></dd></div>
+                    <div><dt>De tu parte</dt><dd data-out="yours"></dd></div>
+                    <div><dt>Se paga</dt><dd data-out="payment"></dd></div>
+                </dl>
+            </div>
+            <div class="price">
+                <p>Desde 46&nbsp;000&nbsp;€ con caja de acero. <span>Precio y plazos de ejemplo.</span></p>
+                <a class="button" href="#appointment">Pedir cita</a>
+            </div>
+        </section>
+
+        <section class="appointment" id="appointment">
+            <img src="assets/detail.webp" width="1200" height="1400" loading="lazy" alt="Detalle del volante, con la espiral azul y un rubí engastado en oro.">
+            <div class="request">
+                <h2>Pide una cita</h2>
+                <p>Recibimos los jueves a las once, a una persona por semana. La visita dura unas dos horas y no hace falta traer nada decidido. Confirmamos por correo en dos días.</p>
+                <form novalidate>
+                    <div class="field">
+                        <label for="name">Nombre</label>
+                        <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+                        <p class="error" id="name-error" aria-live="polite"></p>
+                    </div>
+                    <div class="field">
+                        <label for="email">Correo</label>
+                        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                        <p class="error" id="email-error" aria-live="polite"></p>
+                    </div>
+                    <fieldset class="choice dates"><legend>Jueves</legend></fieldset>
+                    <fieldset class="choice">
+                        <legend>Dónde</legend>
+                        <label><input type="radio" name="place" value="en el taller" checked><span>En el taller</span></label>
+                        <label><input type="radio" name="place" value="por videollamada"><span>Por videollamada</span></label>
+                    </fieldset>
+                    <button class="button">Pedir esta cita</button>
+                </form>
+                <div class="receipt" tabindex="-1" hidden>
+                    <h3>Quedaría así</h3>
+                    <p>El jueves <strong data-out="date"></strong> a las once, <span data-out="place"></span>. La confirmación iría a <span data-out="email"></span>.</p>
+                    <p>No se ha enviado nada: Calibre Nieva es un taller inventado y esta página, un ejemplo.</p>
+                    <button type="button" class="link">Cambiar la cita</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Calibre Nieva</p>
+        <p>Taller, datos y precios inventados. Página de ejemplo de la skill Fachada.</p>
+    </footer>
+</body>
+</html>

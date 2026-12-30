@@ -1,0 +1,82 @@
+/* La pieza queda fija y los textos pasan por delante. */
+.story { position: relative; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: radial-gradient(70% 80% at 70% 46%, #232c42 0%, #131826 46%, var(--background) 100%); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity var(--dur-3); }
+/* Encuadre medido en alturas de pantalla, igual que la cámara: la imagen y el lienzo coinciden en cualquier ancho */
+.still { position: absolute; top: 0; left: calc(50% + max(0px, (160svh - 100vw) * 0.25)); width: auto; max-width: none; height: 100%; transform: translateX(-50%); transition: opacity 300ms 500ms; }
+.story[data-live] canvas { opacity: 1; }
+.story[data-live] .still { opacity: 0; }
+
+.step { position: relative; z-index: 2; height: 150svh; padding: 0 var(--gutter) 32px; pointer-events: none; }
+.step > * { pointer-events: auto; }
+.hero { height: 130svh; margin-top: -100svh; }
+.step:last-child { height: 100svh; }
+.copy { position: sticky; top: calc(50svh - 170px); width: min(24rem, 30vw); }
+.copy p { margin-top: 18px; color: var(--muted-foreground); }
+.hero .copy { top: calc(50svh - 190px); }
+.hero h1 { font-size: clamp(2.5rem, 1.4rem + 2.8vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; }
+.hero .copy p { color: #c3c6cf; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 28px; }
+
+.copy dl { display: flex; gap: 36px; margin-top: 26px; }
+.copy dt, .copy thead th { color: var(--muted-foreground); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0.005em; }
+.copy dd { font: 400 1.625rem/1.25 var(--font-display); font-variant-numeric: lining-nums tabular-nums; }
+.copy table { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.copy th { padding: 9px 0; font-weight: 400; text-align: left; }
+.copy td { padding: 9px 0; text-align: right; white-space: nowrap; }
+.copy thead th:not(:first-child) { text-align: right; }
+.copy tbody tr { border-top: 1px solid var(--border); }
+
+.speed { width: fit-content; margin-top: 56px; gap: 2px; padding: 3px; border-radius: 6px; background: rgb(24 29 42 / 0.9); }
+.speed:not([hidden]) { display: flex; }
+.speed label { position: relative; cursor: pointer; }
+.speed input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.speed span { display: flex; align-items: center; min-height: 34px; padding: 0 12px; border-radius: 4px; color: var(--muted-foreground); font-size: 0.8125rem; font-weight: 500; transition: background-color var(--dur-1), color var(--dur-1); }
+.speed input:checked + span { background: #2d3448; color: var(--foreground); box-shadow: inset 0 1px rgb(255 255 255 / 0.07); }
+.speed input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (pointer: coarse) { .speed span { min-height: 44px; } }
+
+/* Penumbra bajo el texto, para que se lea aunque la pieza pase por detrás */
+.stage::after { position: absolute; inset: 0 auto 0 0; width: 46%; background: linear-gradient(90deg, rgb(11 14 22 / 0.94) 45%, transparent); content: ""; }
+
+/* Los rótulos, por encima de la penumbra */
+.callouts { position: absolute; z-index: 1; inset: 0; }
+/* Rótulo: punto sobre la pieza, línea y nombre */
+.callout { position: absolute; top: 0; left: 0; display: flex; align-items: center; height: 0; color: var(--foreground); font-size: 0.8125rem; font-weight: 500; line-height: 1; white-space: nowrap; opacity: 0; transition: opacity var(--dur-2); }
+.callout::before { flex: none; width: var(--reach, 66px); height: 7px; margin: 0 0 0 -3px; background: radial-gradient(circle at 3.5px 50%, #fff 3px, transparent 3.6px), linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.75)) 0 50% / 100% 1px no-repeat; filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.8)); content: ""; }
+.callout span { padding: 6px 8px; border-radius: 3px; background: rgb(11 14 22 / 0.86); }
+.callout[data-shown] { opacity: 1; }
+.callout[data-left] { flex-direction: row-reverse; right: 100%; left: auto; }
+.callout[data-left]::before { margin: 0 -3px 0 0; transform: scaleX(-1); }
+
+/* Sin sitio a los lados quedan solo los rótulos principales */
+@media (max-width: 1180px) { .callout:not([data-main]) { display: none; } }
+
+/* Más alto que ancho: la pieza arriba, el texto debajo sobre fondo que lo sostiene */
+@media (max-aspect-ratio: 1/1) {
+    .stage { background: radial-gradient(90% 46% at 50% 36%, #232c42 0%, #131826 60%, var(--background) 100%); }
+    .stage::after { position: absolute; inset: auto 0 0; width: auto; height: 56%; background: linear-gradient(transparent, var(--background) 42%); content: ""; }
+    .still { left: 50%; }
+    .callout::before { width: 34px; }
+    .copy, .hero .copy { top: 61svh; width: min(100%, 34rem); }
+    .hero .copy { top: 54svh; }
+    .copy p { margin-top: 10px; }
+    .copy dl { margin-top: 14px; }
+    .copy dd { font-size: 1.375rem; }
+    .copy table { margin-top: 8px; font-size: 0.875rem; }
+    .copy th, .copy td { padding: 5px 0; }
+    .actions { margin-top: 18px; }
+    .speed:not([hidden]) { display: none; }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) { .copy, .hero .copy { top: 51svh; } }
+@media (max-aspect-ratio: 1/1) and (max-width: 480px) {
+    .copy p { font-size: 0.9375rem; line-height: 1.5; }
+}
+/* Ventana baja: el texto se pega más arriba para que quepa */
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) {
+    .copy, .hero .copy { top: 84px; }
+    .copy p { margin-top: 10px; font-size: 0.9375rem; line-height: 1.5; }
+    .actions, .copy dl { margin-top: 14px; }
+    .speed:not([hidden]) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .stage canvas, .still { transition: none; } }

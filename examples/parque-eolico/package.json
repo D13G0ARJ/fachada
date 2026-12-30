@@ -1,0 +1,11 @@
+{
+    "name": "banco-norte",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "esbuild main=src/main.js scene=src/scene/index.js app=src/styles/app.css --bundle --minify --target=es2022 --external:*.woff2 --outdir=dist"
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.0"
+    }
+}

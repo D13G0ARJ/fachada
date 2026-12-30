@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+        <title>Patio, Terminal Marisma</title>
+        <meta name="description" content="Ejemplo de sistema de patio para una terminal de contenedores inventada." />
+        <meta name="theme-color" content="#dcdacd" />
+        <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="dist/styles.css" />
+    </head>
+    <body data-mode="scene">
+        <main class="stage">
+            <picture>
+                <source media="(max-width: 719px)" srcset="assets/yard-phone.webp" />
+                <img class="poster" src="assets/yard.webp" alt="" width="1600" height="1112" fetchpriority="high" />
+            </picture>
+            <canvas id="scene" aria-hidden="true"></canvas>
+            <div id="labels" class="labels" aria-hidden="true"></div>
+            <div id="plan" class="plan" hidden></div>
+            <header class="masthead">
+                <p class="brand"><strong>Terminal Marisma <time id="clock"></time></strong><span>Ejemplo, datos inventados</span></p>
+                <div class="mode" role="group" aria-label="Forma de ver el patio">
+                    <button id="mode-scene" type="button" data-action="mode" data-mode="scene" aria-pressed="true">3D</button>
+                    <button id="mode-plan" type="button" data-action="mode" data-mode="plan" aria-pressed="false">Plano</button>
+                </div>
+            </header>
+        </main>
+
+        <aside class="panel" aria-label="Trabajo del patio">
+            <form id="search-form" class="search" role="search">
+                <label class="visually-hidden" for="search">Buscar contenedor, matrícula o posición</label>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+                <input id="search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código, matrícula o posición" />
+                <button id="clear-search" type="button" data-action="clear-search" aria-label="Borrar la búsqueda" hidden>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                </button>
+            </form>
+            <nav class="tabs" aria-label="Secciones">
+                <a href="#/gate" data-tab="gate">Puerta <span data-count="gate"></span></a>
+                <a href="#/reefers" data-tab="reefers">Refrigerados <span class="count-alert" data-count="reefers"></span></a>
+                <a href="#/orders" data-tab="orders">Órdenes <span data-count="orders"></span></a>
+            </nav>
+            <div id="view" class="view" tabindex="-1"></div>
+        </aside>
+        <noscript><p class="noscript">El patio necesita JavaScript para funcionar.</p></noscript>
+        <script src="dist/app.js"></script>
+    </body>
+</html>

@@ -1,0 +1,224 @@
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 12px 0;
+    padding-left: 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    background: #fff;
+}
+
+.search:focus-within {
+    border-color: var(--ring);
+    box-shadow: 0 0 0 1.5px var(--ring);
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    height: var(--touch);
+    padding: 2px 0 0;
+    border: 0;
+    background: none;
+    font-size: var(--text-m);
+    font-weight: 600;
+    outline: 0;
+    caret-color: var(--foreground);
+}
+
+.search input::placeholder {
+    color: var(--muted-foreground);
+    font-weight: 500;
+    opacity: 1;
+}
+
+.search button {
+    display: grid;
+    place-items: center;
+    width: var(--touch);
+    height: var(--touch);
+}
+
+.search button[hidden] {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    padding: 6px 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.tabs a {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--touch);
+    padding: 3px 8px 0;
+    border-bottom: 3px solid transparent;
+    color: var(--muted-foreground);
+    font-weight: 600;
+    transition: color var(--dur-1);
+}
+
+.tabs a[aria-current] {
+    border-color: var(--foreground);
+    color: var(--foreground);
+    font-weight: 700;
+}
+
+.tabs span {
+    font-weight: 500;
+}
+
+.tabs .count-alert {
+    color: var(--destructive);
+    font-weight: 800;
+}
+
+.mode,
+.segmented {
+    display: flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: var(--radius-control);
+    background: var(--surface);
+}
+
+.mode {
+    box-shadow: var(--shadow-mark);
+}
+
+.segmented {
+    background: var(--surface-2);
+}
+
+.mode button,
+.segmented button {
+    flex: 1;
+    min-width: 52px;
+    min-height: 44px;
+    padding: 2px 12px 0;
+    border-radius: 5px;
+    font-weight: 600;
+    line-height: 1.1;
+    transition: background-color var(--dur-1);
+}
+
+.mode button[aria-pressed='true'],
+.segmented button[aria-pressed='true'] {
+    background: var(--foreground);
+    color: var(--surface);
+}
+
+.mode button:disabled {
+    color: var(--border-strong);
+    text-decoration: line-through;
+    cursor: default;
+}
+
+.segmented small {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--touch);
+    padding: 2px 16px 0;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color var(--dur-1), transform var(--dur-1) var(--ease-out);
+}
+
+.button:active {
+    background: var(--surface-2);
+    transform: scale(0.98);
+}
+
+.button:disabled {
+    border-color: var(--border);
+    color: var(--border-strong);
+    cursor: default;
+    transform: none;
+}
+
+.button-primary {
+    border-color: transparent;
+    background: var(--primary);
+    color: var(--primary-foreground);
+}
+
+.button-primary:active {
+    background: var(--primary-press);
+}
+
+.button-quiet {
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.button-tall {
+    min-height: 60px;
+    font-size: var(--text-l);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .button:hover:not(:disabled) {
+        background: var(--surface-2);
+    }
+
+    .button-primary:hover:not(:disabled) {
+        background: var(--primary-press);
+    }
+
+    .tabs a:hover {
+        color: var(--foreground);
+    }
+
+    .mode button[aria-pressed='false']:hover:not(:disabled),
+    .segmented button[aria-pressed='false']:hover {
+        background: var(--border);
+    }
+}
+
+@media (max-width: 719px) {
+    /* El gruista no busca: hace lo que toca. El buscador vuelve en las otras secciones */
+    [data-section='orders'] .search {
+        display: none;
+    }
+
+    .search {
+        order: 1;
+        margin: 8px 12px 0;
+    }
+
+    .tabs {
+        order: 2;
+        padding: 6px 12px env(safe-area-inset-bottom);
+        border: 0;
+    }
+
+    .tabs a {
+        border-bottom: 0;
+        border-top: 3px solid transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button:active {
+        transform: none;
+    }
+}
